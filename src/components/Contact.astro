@@ -1,0 +1,47 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { contacts, profile } from '../config';
+import { fetchedAt } from '../lib/projects';
+import SectionHead from './SectionHead.astro';
+
+const list = contacts.filter((c) => c.href);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const cvPath = profile.cv?.replace(/^\//, '');
+const hasCv = !!cvPath && existsSync(join(process.cwd(), 'public', cvPath));
+const updated = fetchedAt
+  ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(new Date(fetchedAt))
+  : null;
+---
+<section id="kontak" class="relative isolate overflow-hidden border-t border-line py-20 sm:py-28" aria-labelledby="kontak-title">
+  <div class="absolute left-1/2 top-1/2 -z-10 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
+  <p lang="ja" aria-hidden="true"
+    class="pointer-events-none absolute -bottom-10 right-0 -z-10 select-none text-[9rem] font-black leading-none text-transparent [-webkit-text-stroke:1.5px_var(--line)] sm:text-[14rem]">
+    連絡
+  </p>
+  <div class="container-page">
+    <SectionHead id="kontak-title" n="05" jp="連絡" title="Mari terhubung."
+      sub="Punya pertanyaan, masukan, atau ajakan kolaborasi? Hubungi saya lewat:" />
+    <ul class="reveal mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {list.map((c) => (
+        <li>
+          <a href={c.href} target="_blank" rel="noopener noreferrer"
+            class="cut-card group flex h-full flex-col gap-1 border border-line bg-surface px-5 py-4 transition hover:border-accent hover:bg-accent hover:text-on-accent">
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-accent group-hover:text-on-accent">{c.label} ↗</span>
+            <span class="break-all font-medium">{c.value}</span>
+            <span class="sr-only">(membuka tab baru)</span>
+          </a>
+        </li>
+      ))}
+      {hasCv && (
+        <li>
+          <a href={`${base}${cvPath}`} download class="btn-primary h-full w-full justify-center">Unduh CV ↓</a>
+        </li>
+      )}
+    </ul>
+  </div>
+  <footer class="container-page mt-20 flex flex-col gap-2 border-t border-line pt-6 font-mono text-xs text-muted sm:flex-row sm:justify-between">
+    <p>© {new Date().getFullYear()} {profile.fullName} · <span lang="ja">フィズ</span></p>
+    {updated && <p>Data project dari GitHub · diperbarui {updated}</p>}
+  </footer>
+</section>

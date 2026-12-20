@@ -1,0 +1,84 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { profile, contacts } from '../config';
+import { skillSummary } from '../lib/projects';
+import Photo from './Photo.astro';
+
+const github = contacts.find((c) => c.label === 'GitHub')?.href ?? 'https://github.com/fizu10';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const cvPath = profile.cv?.replace(/^\//, '');
+const hasCv = !!cvPath && existsSync(join(process.cwd(), 'public', cvPath));
+const ticker = skillSummary().map((s) => s.name);
+---
+<section id="top" class="relative isolate overflow-hidden">
+  <!-- dekorasi latar -->
+  <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-accent/25 blur-3xl dark:bg-accent/30" aria-hidden="true"></div>
+  <div class="absolute -right-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-accent-2/20 blur-3xl dark:bg-accent-2/25" aria-hidden="true"></div>
+  <p lang="ja" aria-hidden="true"
+    class="pointer-events-none absolute right-2 top-6 -z-10 select-none text-[7rem] font-black leading-none text-transparent opacity-25 sm:opacity-60 [writing-mode:vertical-rl] [-webkit-text-stroke:1.5px_var(--line)] sm:text-[10rem] lg:right-8 lg:text-[13rem]">
+    フィズ
+  </p>
+
+  <div class="container-page grid items-center gap-12 pb-16 pt-14 sm:pt-20 md:grid-cols-[1.25fr_1fr] md:gap-10 md:pb-24">
+    <div>
+      <p class="inline-flex items-center gap-2 border border-accent/50 bg-accent/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
+        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" aria-hidden="true"></span>
+        Portofolio · <span lang="ja">ポートフォリオ</span>
+      </p>
+      <h1 class="mt-6 text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
+        <span class="block text-2xl font-medium text-muted sm:text-3xl">Hai, saya</span>
+        <span class="glitch text-accent" data-text={profile.nickname}>{profile.nickname}</span><span class="text-accent-2" aria-hidden="true">.</span>
+      </h1>
+      <p class="mt-4 font-mono text-sm uppercase tracking-[0.2em] text-muted">
+        // {profile.fullName}
+      </p>
+      <p class="mt-6 max-w-xl text-xl leading-relaxed sm:text-2xl">{profile.role}</p>
+      <p class="mt-3 max-w-xl leading-relaxed text-muted">{profile.tagline}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={github} class="btn-primary" target="_blank" rel="noopener noreferrer">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          GitHub saya<span class="sr-only"> (membuka tab baru)</span>
+        </a>
+        <a href="#project" class="btn-outline">Lihat project →</a>
+        {hasCv && (
+          <a href={`${base}${cvPath}`} class="btn-outline" download>Unduh CV ↓</a>
+        )}
+      </div>
+    </div>
+
+    <!-- foto dengan bingkai HUD -->
+    <div class="reveal relative mx-auto w-full max-w-[19rem] md:max-w-sm">
+      <div class="absolute inset-0 translate-x-4 translate-y-4 border-2 border-accent-2" aria-hidden="true"></div>
+      <div class="group relative aspect-[4/5] overflow-hidden border border-line bg-surface">
+        <Photo sizes="(min-width: 768px) 384px, 304px" priority />
+        <!-- tint neon (gelap) / vermilion (terang) -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-accent/40 via-transparent to-accent-2/30 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0 dark:from-accent/75 dark:via-accent/30 dark:to-accent-2/70" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(0_0_0/0.08)_0_1px,transparent_1px_4px)]" aria-hidden="true"></div>
+        <span class="absolute left-3 top-3 h-6 w-6 border-l-2 border-t-2 border-accent" aria-hidden="true"></span>
+        <span class="absolute bottom-3 right-3 h-6 w-6 border-b-2 border-r-2 border-accent" aria-hidden="true"></span>
+      </div>
+      <div class="absolute -bottom-5 -left-4 border border-line bg-bg px-3 py-2 font-mono text-[10px] uppercase leading-relaxed tracking-widest text-muted shadow-lg" aria-hidden="true">
+        <span class="text-accent">ID</span> · {profile.nickname.toUpperCase()}<br />
+        <span lang="ja" class="text-fg">見習いエンジニア</span>
+      </div>
+      <div class="absolute -right-3 top-6 hidden bg-accent px-2 py-6 font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-on-accent [writing-mode:vertical-rl] sm:block" aria-hidden="true">
+        ONLINE
+      </div>
+    </div>
+  </div>
+
+  <!-- papan neon berjalan -->
+  {ticker.length > 0 && (
+    <div class="overflow-hidden border-y border-line bg-surface py-3" aria-hidden="true">
+      <div class="marquee flex w-max gap-10 whitespace-nowrap font-mono text-sm uppercase tracking-[0.3em]">
+        {[0, 1].map(() => ticker.concat(ticker).map((t, i) => (
+          <span class:list={['flex items-center gap-10', i % 3 === 0 ? 'text-accent' : i % 3 === 1 ? 'text-fg' : 'text-accent-2']}>
+            {t}<span class="text-muted">✦</span>
+          </span>
+        )))}
+      </div>
+    </div>
+  )}
+</section>

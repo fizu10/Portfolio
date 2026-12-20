@@ -1,0 +1,201 @@
+---
+import { projects, techOptions } from '../lib/projects';
+import ProjectCard from './ProjectCard.astro';
+import SectionHead from './SectionHead.astro';
+const options = techOptions();
+---
+<section id="project" class="relative border-t border-line bg-surface/40 py-20 sm:py-28" aria-labelledby="project-title">
+  <div class="container-page">
+    <SectionHead id="project-title" n="02" jp="作品" title="Semua Project" sub={`${projects.length} repo publik, diambil otomatis dari GitHub.`} />
+
+    <div class="mt-10 grid gap-3 sm:grid-cols-[1fr_auto]">
+      <div>
+        <label for="cari" class="sr-only">Cari project berdasarkan nama</label>
+        <div class="relative">
+          <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-mono text-accent" aria-hidden="true">&gt;</span>
+          <input id="cari" type="search" placeholder="Cari nama project…" autocomplete="off"
+          class="w-full border border-line bg-bg py-3 pl-9 pr-4 font-mono text-sm placeholder:text-muted focus:border-accent-2 focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="urutan" class="font-mono text-xs uppercase tracking-wider text-muted">Urutkan</label>
+        <select id="urutan" class="border border-line bg-bg px-4 py-3 font-mono text-sm focus:border-accent-2 focus:outline-none">
+          <option value="terbaru">Terbaru</option>
+          <option value="nama">Nama (A–Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mt-4" role="group" aria-label="Filter bahasa/teknologi">
+      <ul class="chip-row -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+        <li class="shrink-0"><button type="button" data-filter="" aria-pressed="true" class="filter-btn">Semua <span class="opacity-60">{projects.length}</span></button></li>
+        {options.map(([tech, n]) => (
+          <li class="shrink-0"><button type="button" data-filter={tech} aria-pressed="false" class="filter-btn">{tech} <span class="opacity-60">{n}</span></button></li>
+        ))}
+      </ul>
+    </div>
+
+    <p id="hasil" class="mt-6 font-mono text-xs uppercase tracking-wider text-muted" aria-live="polite">Menampilkan {projects.length} project</p>
+
+    <div id="grid-project" class="mt-4 grid scroll-mt-28 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((p) => <ProjectCard project={p} />)}
+    </div>
+    <nav id="pager" class="mt-10 hidden items-center justify-center gap-2 sm:gap-3" aria-label="Halaman daftar project">
+      <button id="hal-prev" type="button" aria-label="Halaman sebelumnya" class="pager-arrow">←</button>
+      <ol id="hal-list" class="flex items-center gap-1.5 sm:gap-2"></ol>
+      <button id="hal-next" type="button" aria-label="Halaman berikutnya" class="pager-arrow">→</button>
+    </nav>
+    <p id="kosong" class="mt-8 hidden border border-dashed border-line p-8 text-center font-mono text-sm text-muted">
+      Tidak ada project yang cocok. Coba kata kunci atau filter lain.
+    </p>
+  </div>
+</section>
+
+<style>
+  @reference '../styles/global.css';
+  .filter-btn {
+    @apply border border-line px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:border-accent hover:text-accent;
+  }
+  .chip-row { scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  /* sebelum JS jalan: sembunyikan kartu di luar halaman pertama (mencegah layout loncat) */
+  :global(html.js) #grid-project:not(.ready) > :global(:nth-child(n + 5)) { display: none; }
+  @media (min-width: 1024px) {
+    :global(html.js) #grid-project:not(.ready) > :global(:nth-child(n + 5)) { display: flex; }
+    :global(html.js) #grid-project:not(.ready) > :global(:nth-child(n + 7)) { display: none; }
+  }
+  .pager-arrow {
+    @apply grid h-12 w-12 place-items-center border border-line text-lg text-fg transition hover:border-accent hover:bg-accent hover:text-on-accent disabled:pointer-events-none disabled:opacity-30;
+  }
+  :global(.pager-num) {
+    @apply grid h-10 min-w-10 place-items-center border border-transparent px-2 font-mono text-sm text-muted transition hover:border-line hover:text-fg;
+  }
+  :global(.pager-num[aria-current='page']) {
+    @apply border-accent text-accent;
+    box-shadow: var(--glow);
+  }
+  /* animasi geser saat ganti halaman */
+  #grid-project.slide-next > :global(*) { animation: slide-in-r 0.4s ease both; }
+  #grid-project.slide-prev > :global(*) { animation: slide-in-l 0.4s ease both; }
+  @keyframes slide-in-r { from { opacity: 0; transform: translateX(40px); } }
+  @keyframes slide-in-l { from { opacity: 0; transform: translateX(-40px); } }
+  @media (prefers-reduced-motion: reduce) {
+    #grid-project.slide-next > :global(*), #grid-project.slide-prev > :global(*) { animation: none; }
+  }
+  .filter-btn[aria-pressed='true'] {
+    @apply border-accent bg-accent text-on-accent;
+    box-shadow: var(--glow);
+  }
+</style>
+
+<script>
+  const section = document.getElementById('project')!;
+  const grid = document.getElementById('grid-project')!;
+  const cards = Array.from(grid.querySelectorAll<HTMLElement>('.project-card'));
+  const search = document.getElementById('cari') as HTMLInputElement;
+  const sort = document.getElementById('urutan') as HTMLSelectElement;
+  const result = document.getElementById('hasil')!;
+  const empty = document.getElementById('kosong')!;
+  const pager = document.getElementById('pager')!;
+  const prevBtn = document.getElementById('hal-prev') as HTMLButtonElement;
+  const nextBtn = document.getElementById('hal-next') as HTMLButtonElement;
+  const list = document.getElementById('hal-list')!;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+  const desktop = matchMedia('(min-width: 1024px)');
+  const perPage = () => (desktop.matches ? 6 : 4); // 2 baris di laptop, 4 kartu di HP
+  let tech = '';
+  let current = 0;
+
+  function matchedCards() {
+    const q = search.value.trim().toLowerCase();
+    const sorted = [...cards].sort((a, b) =>
+      sort.value === 'nama'
+        ? a.dataset.title!.localeCompare(b.dataset.title!, 'id')
+        : b.dataset.updated!.localeCompare(a.dataset.updated!),
+    );
+    sorted.forEach((c) => grid.appendChild(c));
+    return sorted.filter(
+      (c) => (!q || c.dataset.name!.includes(q)) && (!tech || c.dataset.tech!.split('|').includes(tech)),
+    );
+  }
+
+  /** nomor halaman yang ditampilkan: 1 … 4 5 6 … 9 */
+  function pageItems(total: number, cur: number): (number | '…')[] {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i);
+    const set = new Set([0, total - 1, cur - 1, cur, cur + 1].filter((i) => i >= 0 && i < total));
+    const arr = [...set].sort((a, b) => a - b);
+    const out: (number | '…')[] = [];
+    arr.forEach((n, i) => { if (i && n - arr[i - 1] > 1) out.push('…'); out.push(n); });
+    return out;
+  }
+
+  function render(direction: 'next' | 'prev' | null = null) {
+    const matched = matchedCards();
+    const size = perPage();
+    const pages = Math.max(1, Math.ceil(matched.length / size));
+    current = Math.min(current, pages - 1);
+    const start = current * size;
+    const visible = matched.slice(start, start + size);
+
+    cards.forEach((c) => (c.hidden = true));
+    visible.forEach((c) => (c.hidden = false));
+    grid.classList.add('ready');
+    grid.classList.remove('slide-next', 'slide-prev');
+    if (direction) { void grid.offsetWidth; grid.classList.add(`slide-${direction}`); }
+
+    result.textContent = matched.length
+      ? `Menampilkan ${start + 1}–${start + visible.length} dari ${matched.length} project${tech ? ` · ${tech}` : ''}`
+      : 'Tidak ada project yang cocok';
+    empty.classList.toggle('hidden', matched.length > 0);
+
+    pager.classList.toggle('hidden', pages <= 1);
+    pager.classList.toggle('flex', pages > 1);
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current >= pages - 1;
+    list.replaceChildren(
+      ...pageItems(pages, current).map((n) => {
+        const li = document.createElement('li');
+        if (n === '…') {
+          li.textContent = '…';
+          li.className = 'px-1 font-mono text-muted';
+          li.setAttribute('aria-hidden', 'true');
+        } else {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pager-num';
+          b.textContent = String(n + 1).padStart(2, '0');
+          b.setAttribute('aria-label', `Halaman ${n + 1}`);
+          if (n === current) b.setAttribute('aria-current', 'page');
+          b.addEventListener('click', () => go(n));
+          li.appendChild(b);
+        }
+        return li;
+      }),
+    );
+  }
+
+  function go(page: number) {
+    if (page === current) return;
+    const dir = page > current ? 'next' : 'prev';
+    current = page;
+    render(dir);
+    // kalau judul section sudah lewat ke atas, bawa layar kembali ke awal daftar
+    const top = section.getBoundingClientRect().top;
+    if (top < -200) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  prevBtn.addEventListener('click', () => go(current - 1));
+  nextBtn.addEventListener('click', () => go(current + 1));
+  const reset = () => { current = 0; render(); };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      tech = b.dataset.filter ?? '';
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      reset();
+    }),
+  );
+  search.addEventListener('input', reset);
+  sort.addEventListener('change', reset);
+  desktop.addEventListener('change', reset);
+  render();
+</script>

@@ -1,0 +1,691 @@
+{
+  "user": "fizu10",
+  "fetchedAt": "2026-12-20T14:05:14.836Z",
+  "repos": [
+    {
+      "name": "php-dasar",
+      "description": "Latihan PHP dasar",
+      "readmeExcerpt": "",
+      "language": "PHP",
+      "languages": {
+        "PHP": 13743
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/php-dasar",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:40:26Z",
+      "updatedAt": "2026-12-20T13:18:19Z",
+      "pushedAt": "2026-12-20T13:18:16Z"
+    },
+    {
+      "name": "web-php",
+      "description": "Web PHP sederhana dengan login & register",
+      "readmeExcerpt": "",
+      "language": "PHP",
+      "languages": {
+        "PHP": 4100,
+        "HTML": 258
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/web-php",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:40:18Z",
+      "updatedAt": "2026-12-20T13:18:18Z",
+      "pushedAt": "2026-12-20T13:18:14Z"
+    },
+    {
+      "name": "flutter-learning",
+      "description": "Latihan Flutter: aplikasi login dan percobaan UI",
+      "readmeExcerpt": "",
+      "language": "Dart",
+      "languages": {
+        "Dart": 10005
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/flutter-learning",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:40:10Z",
+      "updatedAt": "2026-12-20T13:18:16Z",
+      "pushedAt": "2026-12-20T13:18:13Z"
+    },
+    {
+      "name": "learn-html-css",
+      "description": "Latihan HTML dan CSS awal",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 11079,
+        "CSS": 1007
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/learn-html-css",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:39:35Z",
+      "updatedAt": "2026-12-20T13:18:13Z",
+      "pushedAt": "2026-12-20T13:18:09Z"
+    },
+    {
+      "name": "java-tp01",
+      "description": "Tugas pendahuluan 01 Java",
+      "readmeExcerpt": "",
+      "language": "Java",
+      "languages": {
+        "Java": 282
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/java-tp01",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:39:27Z",
+      "updatedAt": "2026-12-20T13:18:11Z",
+      "pushedAt": "2026-12-20T13:18:07Z"
+    },
+    {
+      "name": "assembly-mars",
+      "description": "Latihan bahasa Assembly MIPS (MARS)",
+      "readmeExcerpt": "",
+      "language": "Assembly",
+      "languages": {
+        "Assembly": 3749
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/assembly-mars",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:39:19Z",
+      "updatedAt": "2026-12-20T13:18:09Z",
+      "pushedAt": "2026-12-20T13:18:06Z"
+    },
+    {
+      "name": "golang-latihan",
+      "description": "Solusi soal-soal HackerRank dengan Go",
+      "readmeExcerpt": "",
+      "language": "Go",
+      "languages": {
+        "Go": 6881
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/golang-latihan",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:38:57Z",
+      "updatedAt": "2026-12-20T13:18:07Z",
+      "pushedAt": "2026-12-20T13:18:04Z"
+    },
+    {
+      "name": "golang-algoritma-pemrograman",
+      "description": "Tugas & praktikum Algoritma Pemrograman dengan Go",
+      "readmeExcerpt": "",
+      "language": "Go",
+      "languages": {
+        "Go": 75799,
+        "C++": 1908
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/golang-algoritma-pemrograman",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:38:50Z",
+      "updatedAt": "2026-12-20T13:18:06Z",
+      "pushedAt": "2026-12-20T13:18:02Z"
+    },
+    {
+      "name": "cpp-struktur-data",
+      "description": "Tugas & praktikum Struktur Data dengan C++ (list, stack, queue, tree, graph)",
+      "readmeExcerpt": "",
+      "language": "C++",
+      "languages": {
+        "C++": 56332,
+        "C": 470
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/cpp-struktur-data",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:38:42Z",
+      "updatedAt": "2026-12-20T13:18:04Z",
+      "pushedAt": "2026-12-20T13:18:01Z"
+    },
+    {
+      "name": "udemy-machine-learning",
+      "description": "Notebook latihan Python untuk Data Science & Machine Learning",
+      "readmeExcerpt": "",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 108539
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/udemy-machine-learning",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:38:34Z",
+      "updatedAt": "2026-12-20T13:17:58Z",
+      "pushedAt": "2026-12-20T13:17:54Z"
+    },
+    {
+      "name": "udemy-web-dev-bootcamp",
+      "description": "Latihan dan project dari kursus Web Development Bootcamp",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 77425,
+        "CSS": 4423,
+        "JavaScript": 1606
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/udemy-web-dev-bootcamp",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:38:12Z",
+      "updatedAt": "2026-12-20T13:17:56Z",
+      "pushedAt": "2026-12-20T13:17:53Z"
+    },
+    {
+      "name": "latihan-python",
+      "description": "Latihan Python dasar dan algoritma pencarian (DFS, UCS)",
+      "readmeExcerpt": "",
+      "language": "Python",
+      "languages": {
+        "Python": 8474
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/latihan-python",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:38:04Z",
+      "updatedAt": "2026-12-20T13:17:54Z",
+      "pushedAt": "2026-12-20T13:17:50Z"
+    },
+    {
+      "name": "belajar-java-oop",
+      "description": "Catatan belajar Java OOP (Programmer Zaman Now)",
+      "readmeExcerpt": "",
+      "language": "Java",
+      "languages": {
+        "Java": 22418
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/belajar-java-oop",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:37:19Z",
+      "updatedAt": "2026-12-20T13:17:52Z",
+      "pushedAt": "2026-12-20T13:17:49Z"
+    },
+    {
+      "name": "belajar-java-dasar",
+      "description": "Catatan belajar Java dasar (Programmer Zaman Now)",
+      "readmeExcerpt": "",
+      "language": "Java",
+      "languages": {
+        "Java": 9040
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/belajar-java-dasar",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:37:10Z",
+      "updatedAt": "2026-12-20T13:17:50Z",
+      "pushedAt": "2026-12-20T13:17:47Z"
+    },
+    {
+      "name": "belajar-javascript-dasar",
+      "description": "Catatan belajar JavaScript dasar (Programmer Zaman Now)",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 26529,
+        "JavaScript": 33
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/belajar-javascript-dasar",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:37:02Z",
+      "updatedAt": "2026-12-20T13:17:49Z",
+      "pushedAt": "2026-12-20T13:17:46Z"
+    },
+    {
+      "name": "belajar-css-layout",
+      "description": "Catatan belajar CSS Layout: flexbox, grid, positioning, media query",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 67631,
+        "CSS": 803
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/belajar-css-layout",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:36:41Z",
+      "updatedAt": "2026-12-20T13:17:47Z",
+      "pushedAt": "2026-12-20T13:17:44Z"
+    },
+    {
+      "name": "belajar-css-dasar",
+      "description": "Catatan belajar CSS dasar (Programmer Zaman Now)",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 35542,
+        "CSS": 167
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/belajar-css-dasar",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:36:33Z",
+      "updatedAt": "2026-12-20T13:17:46Z",
+      "pushedAt": "2026-12-20T13:17:42Z"
+    },
+    {
+      "name": "belajar-html-form",
+      "description": "Catatan belajar HTML Form (Programmer Zaman Now)",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 15507
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/belajar-html-form",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:36:25Z",
+      "updatedAt": "2026-12-20T13:17:44Z",
+      "pushedAt": "2026-12-20T13:17:40Z"
+    },
+    {
+      "name": "belajar-html-dasar",
+      "description": "Catatan belajar HTML dasar (Programmer Zaman Now)",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 15107
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/belajar-html-dasar",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:36:18Z",
+      "updatedAt": "2026-12-20T13:17:43Z",
+      "pushedAt": "2026-12-20T13:17:39Z"
+    },
+    {
+      "name": "express-project",
+      "description": "Latihan server Node.js dengan Express",
+      "readmeExcerpt": "",
+      "language": "JavaScript",
+      "languages": {
+        "JavaScript": 313
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/express-project",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:35:46Z",
+      "updatedAt": "2026-12-20T13:17:40Z",
+      "pushedAt": "2026-12-20T13:17:37Z"
+    },
+    {
+      "name": "web-project-navbar",
+      "description": "Latihan navbar dengan Tailwind CSS",
+      "readmeExcerpt": "",
+      "language": "CSS",
+      "languages": {
+        "CSS": 9817,
+        "HTML": 2639
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/web-project-navbar",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:35:29Z",
+      "updatedAt": "2026-12-20T13:17:38Z",
+      "pushedAt": "2026-12-20T13:17:35Z"
+    },
+    {
+      "name": "javascript-dasar",
+      "description": "Latihan JavaScript dasar",
+      "readmeExcerpt": "",
+      "language": "JavaScript",
+      "languages": {
+        "JavaScript": 4904,
+        "HTML": 246
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/javascript-dasar",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:35:20Z",
+      "updatedAt": "2026-12-20T13:17:36Z",
+      "pushedAt": "2026-12-20T13:17:33Z"
+    },
+    {
+      "name": "react-vite-modul-webdev",
+      "description": "Modul web development dengan React + Vite",
+      "readmeExcerpt": "",
+      "language": "JavaScript",
+      "languages": {
+        "JavaScript": 38768,
+        "CSS": 1760,
+        "HTML": 361
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/react-vite-modul-webdev",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:35:11Z",
+      "updatedAt": "2026-12-20T13:17:35Z",
+      "pushedAt": "2026-12-20T13:17:32Z"
+    },
+    {
+      "name": "ai-python-preprocessing",
+      "description": "Latihan preprocessing data dengan Python (min-max, standardisasi)",
+      "readmeExcerpt": "",
+      "language": "Python",
+      "languages": {
+        "Python": 1399
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/ai-python-preprocessing",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:34:24Z",
+      "updatedAt": "2026-12-20T13:17:33Z",
+      "pushedAt": "2026-12-20T13:17:30Z"
+    },
+    {
+      "name": "ml-data-project",
+      "description": "Logistic regression data pemain sepak bola + dataset latihan",
+      "readmeExcerpt": "",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 166048
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/ml-data-project",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:37:56Z",
+      "updatedAt": "2026-12-20T13:17:18Z",
+      "pushedAt": "2026-12-20T13:17:14Z"
+    },
+    {
+      "name": "spring-api-starter",
+      "description": "Latihan REST API Spring Boot + JPA + MySQL",
+      "readmeExcerpt": "",
+      "language": "Java",
+      "languages": {
+        "Java": 6664,
+        "HTML": 224
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/spring-api-starter",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:37:49Z",
+      "updatedAt": "2026-12-20T13:17:16Z",
+      "pushedAt": "2026-12-20T13:17:13Z"
+    },
+    {
+      "name": "go-web-native",
+      "description": "CRUD kategori dengan Go native (net/http + MySQL)",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 3393,
+        "Go": 2507
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/go-web-native",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:35:55Z",
+      "updatedAt": "2026-12-20T13:17:14Z",
+      "pushedAt": "2026-12-20T13:17:11Z"
+    },
+    {
+      "name": "node-jwt-auth",
+      "description": "Autentikasi JWT dengan Express + Sequelize dan frontend React",
+      "readmeExcerpt": "",
+      "language": "JavaScript",
+      "languages": {
+        "JavaScript": 6718,
+        "HTML": 1721
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/node-jwt-auth",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:37:27Z",
+      "updatedAt": "2026-12-20T13:17:12Z",
+      "pushedAt": "2026-12-20T13:17:09Z"
+    },
+    {
+      "name": "web-react",
+      "description": "Website portfolio pribadi dengan React + Vite",
+      "readmeExcerpt": "",
+      "language": "JavaScript",
+      "languages": {
+        "JavaScript": 17405,
+        "HTML": 741,
+        "CSS": 104
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/web-react",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:35:38Z",
+      "updatedAt": "2026-12-20T13:17:11Z",
+      "pushedAt": "2026-12-20T13:17:07Z"
+    },
+    {
+      "name": "moon",
+      "description": "Latihan halaman web sederhana HTML/CSS/JS",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 1176,
+        "CSS": 34,
+        "JavaScript": 18
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/moon",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:39:43Z",
+      "updatedAt": "2026-12-20T13:12:09Z",
+      "pushedAt": "2026-12-20T13:12:06Z"
+    },
+    {
+      "name": "tubes-BigData",
+      "description": "",
+      "readmeExcerpt": "Tugas Besar mata kuliah Artificial Intelligence dan Big Data — Telkom University. Studi kasus No. 3: Analisis Fraud pada Transaksi Keuangan.",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 297395,
+        "Python": 1130
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/tubes-BigData",
+      "homepage": "",
+      "createdAt": "2026-12-15T15:13:09Z",
+      "updatedAt": "2026-12-15T15:15:46Z",
+      "pushedAt": "2026-12-15T15:34:13Z"
+    },
+    {
+      "name": "fizu10",
+      "description": "Profile README",
+      "readmeExcerpt": "",
+      "language": null,
+      "languages": {},
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/fizu10",
+      "homepage": "",
+      "createdAt": "2026-12-15T11:06:31Z",
+      "updatedAt": "2026-12-15T11:06:33Z",
+      "pushedAt": "2026-12-20T13:23:20Z"
+    },
+    {
+      "name": "sql-latihan",
+      "description": "Latihan query SQL",
+      "readmeExcerpt": "",
+      "language": null,
+      "languages": {},
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/sql-latihan",
+      "homepage": "",
+      "createdAt": "2026-12-15T10:40:02Z",
+      "updatedAt": "2026-12-15T10:40:04Z",
+      "pushedAt": "2026-12-20T13:18:11Z"
+    },
+    {
+      "name": "Machine-learning",
+      "description": "",
+      "readmeExcerpt": "Tempat saya belajar dan membuat proyek Machine Learning",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 166048
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/Machine-learning",
+      "homepage": "",
+      "createdAt": "2025-08-16T11:09:41Z",
+      "updatedAt": "2025-08-16T11:14:38Z",
+      "pushedAt": "2025-08-16T11:14:35Z"
+    },
+    {
+      "name": "Tubes-DKA",
+      "description": "membuat fuzzy logic menggunakan dataset graduate admission",
+      "readmeExcerpt": "",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 366707
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/Tubes-DKA",
+      "homepage": "",
+      "createdAt": "2025-05-20T13:05:54Z",
+      "updatedAt": "2025-05-22T08:11:41Z",
+      "pushedAt": "2025-05-22T08:11:37Z"
+    },
+    {
+      "name": "To-Do-List",
+      "description": "membuat aplikasi todo list untuk tubes PBO",
+      "readmeExcerpt": "",
+      "language": null,
+      "languages": {},
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/To-Do-List",
+      "homepage": "",
+      "createdAt": "2025-05-13T12:45:19Z",
+      "updatedAt": "2025-05-13T12:45:23Z",
+      "pushedAt": "2025-05-13T12:45:20Z"
+    },
+    {
+      "name": "Coba_Portfolio",
+      "description": "",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 4185
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/Coba_Portfolio",
+      "homepage": "",
+      "createdAt": "2025-02-21T17:17:51Z",
+      "updatedAt": "2025-02-21T17:19:16Z",
+      "pushedAt": "2025-02-21T17:19:12Z"
+    },
+    {
+      "name": "project-konsisten",
+      "description": "repo buat belajar",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 63962,
+        "CSS": 156
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/project-konsisten",
+      "homepage": "",
+      "createdAt": "2025-02-04T04:45:34Z",
+      "updatedAt": "2025-02-11T09:39:28Z",
+      "pushedAt": "2025-02-11T09:39:24Z"
+    },
+    {
+      "name": "blue2",
+      "description": "repo untuk blue2",
+      "readmeExcerpt": "",
+      "language": "Hack",
+      "languages": {
+        "Hack": 475,
+        "CSS": 32
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/blue2",
+      "homepage": "",
+      "createdAt": "2024-12-15T14:10:25Z",
+      "updatedAt": "2024-12-15T14:20:51Z",
+      "pushedAt": "2024-12-15T14:20:47Z"
+    },
+    {
+      "name": "blue",
+      "description": "repo untuk belajar",
+      "readmeExcerpt": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 467
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/blue",
+      "homepage": "",
+      "createdAt": "2024-12-15T12:17:49Z",
+      "updatedAt": "2024-12-15T14:04:42Z",
+      "pushedAt": "2024-12-15T14:04:38Z"
+    },
+    {
+      "name": "bro-sigma",
+      "description": "what a sigma",
+      "readmeExcerpt": "",
+      "language": null,
+      "languages": {},
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/bro-sigma",
+      "homepage": "",
+      "createdAt": "2024-11-24T05:20:57Z",
+      "updatedAt": "2024-11-24T05:27:37Z",
+      "pushedAt": "2024-11-24T06:11:50Z"
+    },
+    {
+      "name": "belajar-bang",
+      "description": "data belajar",
+      "readmeExcerpt": "",
+      "language": null,
+      "languages": {},
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/belajar-bang",
+      "homepage": "",
+      "createdAt": "2022-07-07T00:19:11Z",
+      "updatedAt": "2022-07-07T00:19:11Z",
+      "pushedAt": "2022-07-07T01:31:50Z"
+    }
+  ]
+}

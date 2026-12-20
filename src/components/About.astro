@@ -1,0 +1,27 @@
+---
+import { profile } from '../config';
+import Photo from './Photo.astro';
+import SectionHead from './SectionHead.astro';
+---
+<section id="tentang" class="relative border-t border-line bg-surface/40 py-20 sm:py-28" aria-labelledby="tentang-title">
+  <div class="container-page grid items-start gap-12 md:grid-cols-[260px_1fr] md:gap-16">
+    <div class="reveal relative mx-auto w-48 md:mx-0 md:w-full">
+      <div class="absolute inset-0 -translate-x-3 -translate-y-3 border-2 border-accent" aria-hidden="true"></div>
+      <div class="group relative aspect-square overflow-hidden border border-line md:aspect-[4/5]">
+        <Photo sizes="(min-width: 768px) 260px, 192px" />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/40 via-transparent to-accent-2/30 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0 dark:from-accent-2/70 dark:via-accent/30 dark:to-accent/75" aria-hidden="true"></div>
+      </div>
+      <p lang="ja" aria-hidden="true" class="absolute -right-8 top-0 hidden text-2xl font-bold tracking-[0.3em] text-accent [writing-mode:vertical-rl] md:block">自己紹介</p>
+    </div>
+    <div>
+      <SectionHead id="tentang-title" n="04" jp="自己紹介" title={profile.fullName}>
+        <p class="font-mono text-sm uppercase tracking-[0.2em] text-muted">
+          aka <span class="text-accent">{profile.nickname}</span>{profile.location && ` · ${profile.location}`}
+        </p>
+      </SectionHead>
+      <div class="reveal mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-fg/85">
+        {profile.about.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </div>
+</section>

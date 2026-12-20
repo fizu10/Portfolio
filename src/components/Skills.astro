@@ -1,0 +1,32 @@
+---
+import { skillSummary, projects } from '../lib/projects';
+import SectionHead from './SectionHead.astro';
+const skills = skillSummary();
+const max = Math.max(1, ...skills.map((s) => s.repos));
+const SEGMENTS = 20;
+---
+<section id="skill" class="relative overflow-hidden border-t border-line py-20 sm:py-28" aria-labelledby="skill-title">
+  <div class="bg-grid absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
+  <div class="container-page">
+    <SectionHead id="skill-title" n="03" jp="技術" title="Skill & Bahasa"
+      sub={`Diringkas otomatis dari bahasa yang dipakai di ${projects.length} repo GitHub saya.`} />
+    <ul class="mt-12 grid gap-x-12 gap-y-6 sm:grid-cols-2">
+      {skills.map((s, i) => {
+        const filled = Math.max(1, Math.round((s.repos / max) * SEGMENTS));
+        return (
+          <li class="reveal">
+            <div class="flex items-baseline justify-between gap-3">
+              <span class="font-bold"><span class="mr-2 font-mono text-xs text-muted" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{s.name}</span>
+              <span class="font-mono text-xs text-accent">{s.repos} project</span>
+            </div>
+            <div class="mt-2 flex gap-[3px]" aria-hidden="true">
+              {Array.from({ length: SEGMENTS }, (_, k) => (
+                <span class:list={['h-2.5 flex-1', k < filled ? (k < SEGMENTS * 0.6 ? 'bg-accent' : 'bg-accent-2') : 'bg-line']}></span>
+              ))}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

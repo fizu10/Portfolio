@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { profile } from '../config';
+
+interface Props { class?: string; sizes: string; priority?: boolean }
+const { class: cls = '', sizes, priority = false } = Astro.props;
+
+// Cari src/assets/foto.(jpg|jpeg|png|webp) — opsional.
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/foto.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true });
+const photo = Object.values(files)[0]?.default;
+const initial = profile.nickname.charAt(0).toUpperCase();
+---
+{photo ? (
+  <Image
+    src={photo}
+    alt={profile.photoAlt}
+    widths={[240, 400, 640, 900]}
+    sizes={sizes}
+    format="webp"
+    quality={80}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    class:list={['h-full w-full object-cover object-[50%_30%] grayscale', cls]}
+  />
+) : (
+  <div role="img" aria-label={`Inisial ${profile.nickname} (foto belum ditambahkan)`}
+    class:list={['grid h-full w-full place-items-center bg-surface font-mono text-7xl font-bold text-muted', cls]}>
+    {initial}
+  </div>
+)}

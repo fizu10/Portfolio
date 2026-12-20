@@ -1,0 +1,65 @@
+name: Deploy ke GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Build ulang setiap hari pukul 00:00 UTC (07:00 WIB) supaya repo baru otomatis muncul
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tentukan SITE_URL dan BASE_PATH dari nama repo
+        id: paths
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          echo "site=https://${OWNER}.github.io" >> "$GITHUB_OUTPUT"
+          if [ "${REPO,,}" = "${OWNER}.github.io" ]; then
+            echo "base=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=/${REPO}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build (fetch data GitHub + astro build)
+        run: npm run build
+        env:
+          # Token bawaan Actions: limit API lebih tinggi, tidak perlu membuat secret
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SITE_URL: ${{ steps.paths.outputs.site }}
+          BASE_PATH: ${{ steps.paths.outputs.base }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,10 @@
+---
+interface Props { id: string; n: string; jp: string; title: string; sub?: string; center?: boolean }
+const { id, n, jp, title, sub, center = false } = Astro.props;
+---
+<div class:list={['section-head reveal', center && 'items-center text-center']}>
+  <p class:list={['section-kicker', center && 'section-kicker-center']}><span aria-hidden="true">{n}</span><span lang="ja" aria-hidden="true">{jp}</span></p>
+  <h2 id={id} class="section-title">{title}</h2>
+  {sub && <p class:list={['max-w-2xl text-muted', center && 'mx-auto']}>{sub}</p>}
+  <slot />
+</div>
