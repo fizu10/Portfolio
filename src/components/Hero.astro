@@ -34,7 +34,7 @@ const ticker = [...new Set([...focusSkills, ...skillSummary().map((s) => s.name)
       <p class="mt-4 font-mono text-sm uppercase tracking-[0.2em] text-muted">
         // {profile.fullName}
       </p>
-      <p class="mt-6 max-w-xl bg-gradient-to-r from-accent to-accent-2 bg-clip-text pb-1 text-3xl font-bold leading-tight tracking-tight text-transparent sm:text-4xl lg:text-5xl">{profile.role}</p>
+      <p class="mt-6 max-w-xl pb-1 text-[1.75rem] font-bold leading-tight tracking-tight text-accent-2 sm:text-[2.125rem] lg:text-[2.625rem]">{profile.role}</p>
       <p class="mt-3 max-w-xl leading-relaxed text-muted">{profile.tagline}</p>
       <div class="mt-9 flex flex-wrap gap-3">
         <a href={github} class="btn-primary" target="_blank" rel="noopener noreferrer">
