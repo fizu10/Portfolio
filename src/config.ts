@@ -65,6 +65,7 @@ export const githubUsername = 'fizu10';
  * Ganti sesuai pilihanmu.
  */
 export const featured: string[] = [
+  'website-stadion-gbla', // project magang Persib (lihat extraProjects di bawah) — sengaja paling depan
   // --- AI & data science ---
   'llm-company-brochure-generator',
   'llm-gradio-chatbot',
@@ -72,7 +73,6 @@ export const featured: string[] = [
   'ml-data-project',
   'Tubes-DKA',
   // --- software development ---
-  'website-stadion-gbla', // project magang (lihat extraProjects di bawah)
   'go-web-native',
 ];
 
