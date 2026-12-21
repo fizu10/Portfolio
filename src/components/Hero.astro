@@ -1,7 +1,7 @@
 ---
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { profile, contacts } from '../config';
+import { profile, contacts, focusSkills } from '../config';
 import { skillSummary } from '../lib/projects';
 import Photo from './Photo.astro';
 
@@ -9,7 +9,7 @@ const github = contacts.find((c) => c.label === 'GitHub')?.href ?? 'https://gith
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const cvPath = profile.cv?.replace(/^\//, '');
 const hasCv = !!cvPath && existsSync(join(process.cwd(), 'public', cvPath));
-const ticker = skillSummary().map((s) => s.name);
+const ticker = [...new Set([...focusSkills, ...skillSummary().map((s) => s.name)])];
 ---
 <section id="top" class="relative isolate overflow-hidden">
   <!-- dekorasi latar -->

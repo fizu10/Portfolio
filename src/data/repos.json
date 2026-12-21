@@ -1,7 +1,59 @@
 {
   "user": "fizu10",
-  "fetchedAt": "2026-12-20T14:05:14.836Z",
+  "fetchedAt": "2026-12-21T05:55:15.028Z",
   "repos": [
+    {
+      "name": "llm-gradio-chatbot",
+      "description": "",
+      "readmeExcerpt": "Week 2 project of my LLM Engineering learning path: a conversational chatbot with a Gradio UI, built step by step in one notebook.",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 17504
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/llm-gradio-chatbot",
+      "homepage": "",
+      "createdAt": "2026-12-21T05:50:53Z",
+      "updatedAt": "2026-12-21T05:51:53Z",
+      "pushedAt": "2026-12-21T05:51:50Z"
+    },
+    {
+      "name": "llm-company-brochure-generator",
+      "description": "",
+      "readmeExcerpt": "Week 1 project of my LLM Engineering learning path: given a company name and its website, use LLMs to build a short brochure for prospective customers…",
+      "language": "Jupyter Notebook",
+      "languages": {
+        "Jupyter Notebook": 79547,
+        "Python": 1337
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/llm-company-brochure-generator",
+      "homepage": "",
+      "createdAt": "2026-12-21T05:50:30Z",
+      "updatedAt": "2026-12-21T05:51:50Z",
+      "pushedAt": "2026-12-21T05:51:47Z"
+    },
+    {
+      "name": "Portfolio",
+      "description": "this is my portfolio",
+      "readmeExcerpt": "",
+      "language": "Astro",
+      "languages": {
+        "Astro": 42253,
+        "TypeScript": 16427,
+        "JavaScript": 8930,
+        "CSS": 6370
+      },
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/fizu10/Portfolio",
+      "homepage": "",
+      "createdAt": "2026-12-20T14:21:47Z",
+      "updatedAt": "2026-12-20T14:23:03Z",
+      "pushedAt": "2026-12-21T04:00:17Z"
+    },
     {
       "name": "php-dasar",
       "description": "Latihan PHP dasar",

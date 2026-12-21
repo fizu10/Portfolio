@@ -65,7 +65,7 @@ function toProject(r: RepoData): Project {
     title: o.title ?? prettifyName(r.name),
     description: o.description ?? (r.description || r.readmeExcerpt || prettifyName(r.name)),
     languages,
-    topics,
+    topics: [...new Set([...topics, ...tags])],
     tech: [...new Set([...languages, ...topics, ...tags])],
     stars: r.stars,
     url: r.url,

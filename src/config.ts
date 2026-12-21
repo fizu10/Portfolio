@@ -12,10 +12,10 @@ export const profile = {
   /** Nama lengkap: tampil di bawah nama panggilan dan di "Tentang Saya". */
   fullName: 'Muhammad Abdillah Hafizh',
   /** Peran singkat di Hero. */
-  role: 'Sedang belajar pemrograman — web, backend, dan data',
+  role: 'AI & Data Science — plus sedikit software development',
   /** Kalimat pembuka di Hero. */
   tagline:
-    'Kumpulan latihan dan project yang saya kerjakan sambil belajar. Data project diambil otomatis dari GitHub.',
+    'Mahasiswa Informatika yang fokus ke AI, machine learning, dan data science — dari aplikasi LLM dan riset OCR sampai pemodelan data. Data project diambil otomatis dari GitHub.',
 
   /**
    * Foto profil: simpan file-nya sebagai  src/assets/foto.jpg  (boleh .jpeg/.png/.webp).
@@ -32,8 +32,8 @@ export const profile = {
 
   /** Paragraf "Tentang Saya". Ganti dengan ceritamu sendiri. */
   about: [
-    'Halo! Saya Muhammad Abdillah Hafizh, biasa dipanggil Fizh. Saat ini saya sedang belajar pemrograman di banyak bidang.',
-    'Yang sedang saya pelajari: web (HTML/CSS/JS, React, PHP, Express), Go, Java, Python & machine learning, C++, dan SQL.',
+    'Halo! Saya Muhammad Abdillah Hafizh, biasa dipanggil Fizh. Saat ini saya berfokus mendalami AI dan data science.',
+    'Fokus utama saya: machine learning, aplikasi LLM, dan pengolahan data dengan Python (PyTorch, scikit-learn, PySpark). Di sisi software development, saya juga membangun web dengan PHP, React, dan Go.',
     'Saat ini saya kuliah S1 Informatika di Telkom University, Bandung. Saya pernah magang sebagai software developer di PT Persib Bandung Bermartabat dan menjadi research assistant di bidang generative AI untuk pendidikan.',
   ],
 
@@ -52,6 +52,11 @@ export const contacts: { label: string; value: string; href: string }[] = [
   { label: 'Instagram', value: '@thefizhh', href: 'https://www.instagram.com/thefizhh/' },
 ];
 
+/** Skill yang ditampilkan paling depan di teks berjalan Hero (dari CV), lalu disusul bahasa dari GitHub. */
+export const focusSkills: string[] = [
+  'Python', 'Machine Learning', 'PyTorch', 'scikit-learn', 'LLM', 'Hugging Face', 'PySpark', 'pandas', 'XGBoost', 'OCR', 'Ollama',
+];
+
 /** Username GitHub (juga dibaca oleh scripts/fetch-repos.mjs). */
 export const githubUsername = 'fizu10';
 
@@ -60,15 +65,15 @@ export const githubUsername = 'fizu10';
  * Ganti sesuai pilihanmu.
  */
 export const featured: string[] = [
-  'website-stadion-gbla', // project magang (lihat extraProjects di bawah)
-  'web-react',
-  'node-jwt-auth',
-  'spring-api-starter',
-  'go-web-native',
+  // --- AI & data science ---
+  'llm-company-brochure-generator',
+  'llm-gradio-chatbot',
+  'tubes-BigData',
   'ml-data-project',
   'Tubes-DKA',
-  'tubes-BigData',
-  'cpp-struktur-data',
+  // --- software development ---
+  'website-stadion-gbla', // project magang (lihat extraProjects di bawah)
+  'go-web-native',
 ];
 
 /** Repo yang disembunyikan dari situs (mis. repo profil README). */
@@ -93,6 +98,21 @@ export const overrides: Record<
   string,
   { title?: string; description?: string; demo?: string; tags?: string[] }
 > = {
+  // --- LLM ---
+  'llm-company-brochure-generator': {
+    title: 'BrochureGen: Brosur Perusahaan dengan LLM',
+    description:
+      'Pipeline yang men-scrape website perusahaan lalu merangkai dua panggilan LLM: memilih link relevan (output JSON, one-shot prompting) dan menulis brosur Markdown secara streaming. Berjalan lokal dengan Ollama (llama3.2).',
+    tags: ['LLM', 'Ollama'],
+  },
+  'llm-gradio-chatbot': {
+    title: 'ShopBot: Chatbot LLM dengan Gradio',
+    description:
+      'Chatbot asisten toko baju berbasis Gemini (endpoint kompatibel OpenAI) dengan UI Gradio: riwayat percakapan, balasan streaming, system prompt, dan konteks tambahan yang disisipkan secara dinamis.',
+    tags: ['LLM', 'Gemini', 'Gradio'],
+  },
+  Portfolio: { title: 'Portofolio Fizh (Astro)', description: 'Situs portofolio ini: Astro + Tailwind, data project diambil otomatis dari GitHub dan di-deploy ke GitHub Pages.' },
+
   // --- Tugas besar & machine learning ---
   'Tubes-DKA': {
     title: 'FuzzyAdmit: Prediksi Lolos S2',
