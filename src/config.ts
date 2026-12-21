@@ -12,7 +12,7 @@ export const profile = {
   /** Nama lengkap: tampil di bawah nama panggilan dan di "Tentang Saya". */
   fullName: 'Muhammad Abdillah Hafizh',
   /** Peran singkat di Hero. */
-  role: 'AI & Data Science — plus sedikit software development',
+  role: 'AI & Data Science',
   /** Kalimat pembuka di Hero. */
   tagline:
     'Mahasiswa Informatika yang fokus ke AI, machine learning, dan data science — dari aplikasi LLM dan riset OCR sampai pemodelan data. Data project diambil otomatis dari GitHub.',
