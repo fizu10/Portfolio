@@ -1,5 +1,5 @@
 import data from '../data/repos.json';
-import { featured, hidden, overrides } from '../config';
+import { featured, hidden, overrides, extraProjects } from '../config';
 
 export interface RepoData {
   name: string;
@@ -28,6 +28,8 @@ export interface Project {
   demo: string;
   createdAt: string;
   updatedAt: string;
+  /** Keterangan pengganti ~/nama-repo, mis. untuk project magang. */
+  note?: string;
 }
 
 const SPECIAL: Record<string, string> = {
@@ -75,9 +77,28 @@ function toProject(r: RepoData): Project {
 
 export const fetchedAt: string | null = (data as { fetchedAt: string | null }).fetchedAt;
 
-export const projects: Project[] = ((data as { repos: RepoData[] }).repos ?? [])
-  .filter((r) => !hiddenSet.has(r.name.toLowerCase()))
-  .map(toProject)
+const extras: Project[] = extraProjects.map((e) => ({
+  name: e.name,
+  title: e.title,
+  description: e.description,
+  languages: e.tech,
+  topics: [],
+  tech: e.tech,
+  stars: 0,
+  url: e.url ?? '',
+  demo: e.demo ?? '',
+  createdAt: e.date,
+  updatedAt: e.date,
+  note: e.note,
+}));
+
+/** Jumlah repo GitHub publik yang ditampilkan (tanpa project tambahan). */
+export const repoCount = ((data as { repos: RepoData[] }).repos ?? []).filter((r) => !hiddenSet.has(r.name.toLowerCase())).length;
+
+export const projects: Project[] = [
+  ...((data as { repos: RepoData[] }).repos ?? []).filter((r) => !hiddenSet.has(r.name.toLowerCase())).map(toProject),
+  ...extras,
+]
   .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 
 export const featuredProjects: Project[] = featured

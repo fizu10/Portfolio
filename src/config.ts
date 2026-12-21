@@ -34,11 +34,11 @@ export const profile = {
   about: [
     'Halo! Saya Muhammad Abdillah Hafizh, biasa dipanggil Fizh. Saat ini saya sedang belajar pemrograman di banyak bidang.',
     'Yang sedang saya pelajari: web (HTML/CSS/JS, React, PHP, Express), Go, Java, Python & machine learning, C++, dan SQL.',
-    // TODO: tambahkan info lain, mis. kampus/sekolah, minat, atau tujuan belajar.
+    'Saat ini saya kuliah S1 Informatika di Telkom University, Bandung. Saya pernah magang sebagai software developer di PT Persib Bandung Bermartabat dan menjadi research assistant di bidang generative AI untuk pendidikan.',
   ],
 
   /** Kota/lokasi (opsional). Kosongkan '' untuk menyembunyikan. */
-  location: '',
+  location: 'Bandung',
 };
 
 /**
@@ -48,7 +48,7 @@ export const profile = {
 export const contacts: { label: string; value: string; href: string }[] = [
   { label: 'GitHub', value: 'github.com/fizu10', href: 'https://github.com/fizu10' },
   { label: 'Email', value: 'abdillahsudais100405@gmail.com', href: 'mailto:abdillahsudais100405@gmail.com' },
-  { label: 'LinkedIn', value: '', href: '' }, // TODO
+  { label: 'LinkedIn', value: 'Muhammad Abdillah Hafizh', href: 'https://www.linkedin.com/in/muhammad-abdillah-hafizh-628836285' },
   { label: 'Instagram', value: '@thefizhh', href: 'https://www.instagram.com/thefizhh/' },
 ];
 
@@ -60,6 +60,7 @@ export const githubUsername = 'fizu10';
  * Ganti sesuai pilihanmu.
  */
 export const featured: string[] = [
+  'website-stadion-gbla', // project magang (lihat extraProjects di bawah)
   'web-react',
   'node-jwt-auth',
   'spring-api-starter',
@@ -161,3 +162,112 @@ export const overrides: Record<
   'php-dasar': { title: 'PHP Fundamentals' },
   'learn-html-css': { title: 'HTML & CSS First Steps' },
 };
+
+/**
+ * Project yang TIDAK ada di GitHub publik (mis. project magang dengan kode privat).
+ * Tampil di "Semua Project" dan bisa dimasukkan ke `featured` lewat `name`-nya.
+ * `url` kosong = tidak ada link kode (ditandai "kode privat"); isi `demo` kalau ada situs live.
+ */
+export const extraProjects: {
+  name: string;
+  title: string;
+  description: string;
+  tech: string[];
+  note: string;
+  date: string; // YYYY-MM-DD, dipakai untuk urutan & label tanggal
+  url?: string;
+  demo?: string;
+}[] = [
+  {
+    name: 'website-stadion-gbla',
+    title: 'Website Resmi Stadion GBLA',
+    description:
+      'Website informasi Stadion Gelora Bandung Lautan Api: halaman publik (berita/event dengan live search, galeri fasilitas) dan dashboard admin untuk mengelola konten. Dibuat saat magang di PT Persib Bandung Bermartabat.',
+    tech: ['PHP', 'CodeIgniter 3', 'MySQL', 'jQuery', 'REST API'],
+    note: 'Magang · Persib Bandung',
+    date: '2026-09-30',
+    url: '',
+    demo: '', // TODO: isi URL situs GBLA kalau sudah online
+  },
+];
+
+/**
+ * Pengalaman kerja & riset, urutan = urutan tampil.
+ * `logo` = nama file di src/assets (opsional). `period` ditulis apa adanya.
+ */
+export const experiences: {
+  role: string;
+  org: string;
+  type: string;
+  period: string;
+  place?: string;
+  logo?: string;
+  logoFit?: 'cover' | 'contain';
+  /** Huruf/kanji pengganti logo (opsional). */
+  mark?: string;
+  points: string[];
+  tech?: string[];
+}[] = [
+  {
+    role: 'Software Developer Intern',
+    org: 'PT Persib Bandung Bermartabat',
+    type: 'Magang',
+    period: 'Jul 2026 – Sep 2026',
+    place: 'Bandung',
+    logo: 'logo-persib-crest.jpg',
+    logoFit: 'cover',
+    points: [
+      'Membangun website informasi resmi Stadion Gelora Bandung Lautan Api (GBLA) dengan CodeIgniter 3 (MVC), REST API, jQuery AJAX, dan MySQL — memusatkan informasi stadion yang sebelumnya tersebar di media sosial.',
+      'Mengembangkan halaman publik (beranda, tentang, berita/event dengan live search, galeri fasilitas) dan dashboard admin untuk mengelola berita, galeri, banner, aset, pengaturan, dan akun admin.',
+      'Merancang database dan mendokumentasikan sistem dengan use case, activity, dan sequence diagram.',
+      'Menemukan, mereproduksi, dan memperbaiki bug untuk meningkatkan keandalan aplikasi.',
+    ],
+    tech: ['CodeIgniter 3', 'PHP', 'MySQL', 'jQuery AJAX', 'REST API'],
+  },
+  {
+    role: 'Research Assistant — Generative AI for Education',
+    org: 'Telkom University',
+    type: 'Riset AI',
+    period: 'Sep 2025 – Mar 2026',
+    place: 'Bandung',
+    logo: 'logo-telkomUniversity.jpg',
+    logoFit: 'contain',
+    points: [
+      'Menganalisis output model generative AI untuk menilai akurasi, relevansi, dan bias pada kasus penggunaan di pendidikan.',
+      'Melakukan studi literatur tentang model AI dan dampaknya pada proses belajar.',
+      'Ikut merancang dan menguji solusi pembelajaran berbasis AI, serta mendokumentasikan temuan dalam laporan dan presentasi.',
+    ],
+    tech: ['Generative AI', 'Evaluasi LLM'],
+  },
+  {
+    role: 'Riset Handwriting OCR — Sistem Tutor AI Multimodal',
+    org: 'Telkom University · bersama dosen',
+    type: 'Riset AI',
+    period: '',
+    logo: 'logo-telkomUniversity.jpg',
+    logoFit: 'contain',
+    points: [
+      'Memegang komponen OCR dalam pipeline tutor multimodal (OCR, ASR, penilaian otomatis, dan feedback) untuk jawaban tulisan tangan siswa.',
+      'Membandingkan Tesseract, PaddleOCR, EasyOCR, dan TrOCR pada data tulisan tangan, lalu membangun pipeline berbasis PaddleOCR dengan character error rate (CER) 29%.',
+      'Bereksperimen dengan koreksi berbasis LLM (PaddleOCR + Qwen3 via Ollama) dan melaporkan progres serta temuan ke dosen pembimbing.',
+    ],
+    tech: ['Python', 'PyTorch', 'PaddleOCR', 'Ollama'],
+  },
+  {
+    role: 'Commanding Officer (Ketua Pelaksana) — Nihon no Matsuri 17',
+    org: 'Telkom University',
+    type: 'Kepemimpinan',
+    period: 'Agu 2025 – Des 2026',
+    place: 'Bandung',
+    logo: 'logo-nnm17.png', // versi kecil dari 'NNM 17_Full-Color.png'
+    logoFit: 'contain',
+    mark: '祭', // cadangan kalau file logo tidak ditemukan
+    points: [
+      'Memimpin panitia festival budaya Jepang berskala besar di seluruh rangkaian acaranya: roadshow ke sekolah, parade Omikoshi, dan main event.',
+      'Main event dihadiri 7.070 pengunjung (target 7.000), dengan 47 tenant, 3 komunitas, 45 media partner, dan 7 sponsor, serta mendapat rating 4,14/5 dari pengunjung.',
+      'Mengoordinasikan tujuh divisi (acara, PR & sponsorship, dekorasi, desain, perizinan & logistik, fundraising, dan maid cafe) dan mengambil keputusan langsung saat acara berjalan.',
+      'Menyusun proposal, laporan pertanggungjawaban, SOP, dan surat izin ke SMA mitra di Bandung.',
+    ],
+    tech: ['Leadership', 'Public Speaking', 'Negosiasi Sponsor', 'Manajemen Acara'],
+  },
+];

@@ -1,12 +1,13 @@
 ---
 import { projects, techOptions } from '../lib/projects';
 import ProjectCard from './ProjectCard.astro';
+import { repoCount } from '../lib/projects';
 import SectionHead from './SectionHead.astro';
 const options = techOptions();
 ---
 <section id="project" class="relative border-t border-line bg-surface/40 py-20 sm:py-28" aria-labelledby="project-title">
   <div class="container-page">
-    <SectionHead id="project-title" n="02" jp="作品" title="Semua Project" sub={`${projects.length} repo publik, diambil otomatis dari GitHub.`} />
+    <SectionHead id="project-title" n="03" jp="作品" title="Semua Project" sub={`${repoCount} repo publik diambil otomatis dari GitHub${projects.length > repoCount ? `, plus ${projects.length - repoCount} project magang` : ''}.`} />
 
     <div class="mt-10 grid gap-3 sm:grid-cols-[1fr_auto]">
       <div>

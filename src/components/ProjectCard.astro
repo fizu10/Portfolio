@@ -25,7 +25,9 @@ const num = index !== undefined ? String(index + 1).padStart(2, '0') : null;
     <div class="min-w-0">
       {num && <p class="font-mono text-xs text-accent" aria-hidden="true">#{num}</p>}
       <h3 class="mt-1 text-lg font-bold leading-snug transition-colors group-hover:text-accent">{p.title}</h3>
-      <p class="mt-0.5 truncate font-mono text-[11px] text-muted">~/{p.name}</p>
+      {p.note
+        ? <p class="mt-0.5 truncate font-mono text-[11px] text-accent-3">◆ {p.note}</p>
+        : <p class="mt-0.5 truncate font-mono text-[11px] text-muted">~/{p.name}</p>}
     </div>
     {p.stars > 0 && (
       <span class="shrink-0 font-mono text-xs text-accent-3" aria-label={`${p.stars} bintang`}>★ {p.stars}</span>
@@ -48,9 +50,13 @@ const num = index !== undefined ? String(index + 1).padStart(2, '0') : null;
           Demo<span class="sr-only"> {p.title} (membuka tab baru)</span> ↗
         </a>
       )}
-      <a href={p.url} class="font-semibold uppercase tracking-wider text-accent hover:underline after:absolute after:inset-0 after:content-['']" target="_blank" rel="noopener noreferrer">
-        Kode<span class="sr-only"> {p.title} di GitHub (membuka tab baru)</span> ↗
-      </a>
+      {p.url ? (
+        <a href={p.url} class="font-semibold uppercase tracking-wider text-accent hover:underline after:absolute after:inset-0 after:content-['']" target="_blank" rel="noopener noreferrer">
+          Kode<span class="sr-only"> {p.title} di GitHub (membuka tab baru)</span> ↗
+        </a>
+      ) : (
+        <span class="uppercase tracking-wider text-muted">Kode privat</span>
+      )}
     </span>
   </div>
 </article>
